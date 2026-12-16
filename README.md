@@ -13,7 +13,7 @@ new OverlayController(document.body, {
 });
 ```
 
-The overlay is only created on mobile devices. Options not set keep their defaults (see `OverlaySettings` in `lib/OverlayController.ts`).
+The overlay is only created on mobile devices. Options not set keep their defaults. `frameLayout` defaults to `false`.
 
 ## Skin ##
 `skin` loads `<skin>.png` and `<skin>.json` (a sprite atlas) and replaces the default svg controls with its sprites.
