@@ -49,6 +49,7 @@ export class OverlayController {
         offOpacity: .2,
         gameplayEnable: true,
         skin: undefined,
+        frameLayout: false,
     };
 
     constructor(
