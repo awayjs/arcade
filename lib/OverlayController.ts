@@ -340,7 +340,7 @@ export class OverlayController {
 		}
 	}
 
-	public triggerKeyEvent(type: string, keyCode: number): void {
+	private triggerKeyEvent(type: string, keyCode: number): void {
 		this.eventTargetElement.dispatchEvent(new KeyboardEvent(type, { keyCode: keyCode }));
 
 		if (type === 'keydown' && this.settings.vibration && window.navigator && window.navigator.vibrate)

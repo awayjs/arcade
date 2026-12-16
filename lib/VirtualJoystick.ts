@@ -20,11 +20,11 @@ export class VirtualJoystick {
 	public sleepTimer: number;
 	public boundingRect: DOMRect;
 	public minMovementMargin: number;
-	public touchId: number | undefined;
+	public iD: number | undefined;
 	public realForce: number;
 	public keysDown: Record<number, boolean> = {};
 
-	private baseTranslate = 'translate(-50%, -50%)';
+	public baseTranslate = 'translate(-50%, -50%)';
 
 	// sizes: [[base radius, line thickness], [knob radius, line thickness]]
 	constructor(sizes: number[][], container: HTMLElement, fixed: boolean, padMode: string, sleepOpacity: number, sleepTimer: number) {
@@ -110,7 +110,7 @@ export class VirtualJoystick {
 	}
 
 	private touchStart(event: TouchEvent): void {
-		if (this.touchId !== undefined)
+		if (this.iD !== undefined)
 			return;
 
 		// claim the first touch not used by another joystick
@@ -118,8 +118,8 @@ export class VirtualJoystick {
 		for (let i = 0; i < event.changedTouches.length; i++) {
 			if (!activeTouchIds.includes(event.changedTouches[i].identifier)) {
 				touch = event.changedTouches[i];
-				this.touchId = touch.identifier;
-				activeTouchIds.push(this.touchId);
+				this.iD = touch.identifier;
+				activeTouchIds.push(this.iD);
 				break;
 			}
 		}
@@ -154,7 +154,7 @@ export class VirtualJoystick {
 
 	private touchEnd(event: TouchEvent): void {
 		for (let i = 0; i < event.changedTouches.length; i++) {
-			if (event.changedTouches[i].identifier !== this.touchId)
+			if (event.changedTouches[i].identifier !== this.iD)
 				continue;
 
 			this.pad.style.top = '0px';
@@ -166,10 +166,10 @@ export class VirtualJoystick {
 				this.domElement.style.opacity = String(this.sleepOpacity);
 			}
 
-			const index = activeTouchIds.indexOf(this.touchId);
+			const index = activeTouchIds.indexOf(this.iD);
 			if (index !== -1)
 				activeTouchIds.splice(index, 1);
-			this.touchId = undefined;
+			this.iD = undefined;
 		}
 
 		this.difX = 0;
@@ -182,12 +182,12 @@ export class VirtualJoystick {
 	}
 
 	private touchMove(event: TouchEvent): void {
-		if (this.touchId === undefined)
+		if (this.iD === undefined)
 			return;
 
 		for (let i = 0; i < event.changedTouches.length; i++) {
 			const touch = event.changedTouches[i];
-			if (touch.identifier === this.touchId) {
+			if (touch.identifier === this.iD) {
 				this.difX = touch.clientX - this.startX;
 				this.difY = touch.clientY - this.startY;
 			}
