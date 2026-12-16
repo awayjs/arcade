@@ -2,6 +2,7 @@ import { CharMap } from "./CharMap";
 import { PadMode } from "./PadMode";
 import { OverlayController } from "./OverlayController";
 import { VirtualJoystick } from "./VirtualJoystick";
+import { FrameLayout } from "./FrameLayout";
 
 const padConfig = {
     [PadMode.DPAD]: {offset: 0, sprites: 8},
@@ -66,6 +67,7 @@ export class SkinController {
     public secondPad: HTMLImageElement;
     public buttonBlacks: HTMLImageElement[] = [];
     public buttonWhites: HTMLImageElement[] = [];
+    public frameLayout: FrameLayout;
     public spriteScale = parseFloat((new URLSearchParams(window.location.search)).get("uiscale") || "1");
 
     constructor(
@@ -97,6 +99,8 @@ export class SkinController {
                 , s = i ? t[1] : t[0];
             r.parseSprites(e, s).then(function() {
                 r.placeSprites();
+                if (r.controller.settings.frameLayout)
+                    r.frameLayout = new FrameLayout(r);
                 var t = new CustomEvent("tOCParsed");
                 t['skinner'] = r,
                 document.dispatchEvent(t)
