@@ -47,7 +47,7 @@ export class OverlayController {
         sleepOpacity: .5,
         sleepTimer: 500,
         offOpacity: .2,
-        gameplayEnable: true,
+        gameplayEnable: false,
         skin: undefined,
     };
 

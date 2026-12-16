@@ -270,7 +270,7 @@ export class SkinController {
                 this.buttonsElement.prepend(sprite);
                 this.buttons.push(sprite);
             }),
-            this.controller.settings.gameplayEnable && this.controller.setUIVisibility(false);
+            this.controller.setUIVisibility(!this.controller.settings.gameplayEnable);
             
             //init listeners
             window.addEventListener("resize", (event: UIEvent) => this.resize()),
